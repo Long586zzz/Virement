@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Virement Interac / e-Transfer</title>
+<meta name="claude:search" content="A bilingual one-button page for copying an email address to send an Interac e-Transfer. Large text and a single copy button.">
+<style>
+:root{--bg:#fff;--fg:#111;color-scheme:light dark;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111;--fg:#fff}}
+:root[data-theme=dark]{--bg:#111;--fg:#fff}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.5 system-ui,sans-serif;text-align:center}
+main{max-width:420px;margin:auto;padding:48px 20px}
+#e{font-size:22px;font-weight:700;overflow-wrap:anywhere;user-select:all}
+button{width:100%;padding:22px;font:700 22px system-ui;border:0;border-radius:14px;background:var(--fg);color:var(--bg)}
+</style>
+<main>
+<h1>Virement Interac<br>e-Transfer</h1>
+<p id="e">ltkgroupe68@gmail.com</p>
+<button id="b">Copier / Copy</button>
+<p id="s" aria-live="polite">Puis ouvrez votre appli bancaire.<br>Then open your banking app.</p>
+</main>
+<script>
+b.onclick=async()=>{
+  const el=document.getElementById('e');
+  let ok=false;
+  try{await navigator.clipboard.writeText(el.textContent);ok=true}catch(x){
+    const r=document.createRange();r.selectNodeContents(el);
+    getSelection().removeAllRanges();getSelection().addRange(r);
+    try{ok=document.execCommand('copy')}catch(y){}
+  }
+  s.textContent=ok?'✓ Copié / Copied. Ouvrez votre appli bancaire / Open your banking app.':'Appuyez longuement sur le courriel / Press and hold the email to copy.';
+};
+</script>
